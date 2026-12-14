@@ -17,6 +17,17 @@ def estatisticas_partida(eventos):
     }
 
 
+def minuto_texto(minuto, periodo):
+    # a StatsBomb conta o minuto corrido, entao o minuto 52 do 1o tempo e na verdade 45+7
+    minuto = int(minuto) + 1
+    if periodo == 5:
+        return "disputa de pênaltis"
+    fim_periodo = {1: 45, 2: 90, 3: 105, 4: 120}[periodo]
+    if minuto > fim_periodo:
+        return f"{fim_periodo}+{minuto - fim_periodo}'"
+    return f"{minuto}'"
+
+
 def lista_gols(eventos):
     jogo = eventos[eventos["period"] < 5]
     gols = []
@@ -28,6 +39,7 @@ def lista_gols(eventos):
             assistencia = passe["player"].iloc[0]
         gols.append({
             "minuto": int(chute["minute"]) + 1,
+            "minuto_texto": minuto_texto(chute["minute"], chute["period"]),
             "time": chute["team"],
             "jogador": chute["player"],
             "assistencia": assistencia,
@@ -35,7 +47,8 @@ def lista_gols(eventos):
         })
     # gol contra aparece como outro tipo de evento
     for _, gc in jogo[jogo["type"] == "Own Goal For"].iterrows():
-        gols.append({"minuto": int(gc["minute"]) + 1, "time": gc["team"],
+        gols.append({"minuto": int(gc["minute"]) + 1,
+                     "minuto_texto": minuto_texto(gc["minute"], gc["period"]), "time": gc["team"],
                      "jogador": "gol contra", "assistencia": None, "penalti": False})
     return sorted(gols, key=lambda g: g["minuto"])
 
@@ -45,14 +58,16 @@ def lista_cartoes(eventos):
     for col in ["foul_committed_card", "bad_behaviour_card"]:
         com_cartao = eventos.dropna(subset=[col])
         for _, ev in com_cartao.iterrows():
-            cartoes.append({"minuto": int(ev["minute"]) + 1, "time": ev["team"],
+            cartoes.append({"minuto": int(ev["minute"]) + 1,
+                            "minuto_texto": minuto_texto(ev["minute"], ev["period"]), "time": ev["team"],
                             "jogador": ev["player"], "cartao": ev[col]})
     return sorted(cartoes, key=lambda c: c["minuto"])
 
 
 def lista_substituicoes(eventos):
     subs = eventos[eventos["type"] == "Substitution"]
-    return [{"minuto": int(s["minute"]) + 1, "time": s["team"], "saiu": s["player"],
+    return [{"minuto": int(s["minute"]) + 1, "minuto_texto": minuto_texto(s["minute"], s["period"]),
+             "time": s["team"], "saiu": s["player"],
              "entrou": s["substitution_replacement"]} for _, s in subs.iterrows()]
 
 

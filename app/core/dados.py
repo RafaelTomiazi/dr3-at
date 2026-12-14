@@ -11,6 +11,18 @@ def carregar_partida(match_id):
     return eventos
 
 
+def carregar_apelidos(match_id):
+    """Devolve um dicionario nome completo -> apelido (Lionel Andrés Messi Cuccittini -> Lionel Messi)."""
+    escalacoes = sb.lineups(match_id=match_id)
+    apelidos = {}
+    for time, jogadores in escalacoes.items():
+        for _, j in jogadores.iterrows():
+            # nem todo jogador tem apelido na StatsBomb, ai fica o nome completo
+            apelido = j["player_nickname"]
+            apelidos[j["player_name"]] = apelido if isinstance(apelido, str) else j["player_name"]
+    return apelidos
+
+
 def listar_competicoes():
     """Lista as competições disponíveis nos dados abertos."""
     comps = sb.competitions()
