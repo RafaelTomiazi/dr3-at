@@ -6,7 +6,7 @@ from langchain.agents import create_agent
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from app.agente.ferramentas import escolher_partida, ferramentas
-from app.core.llm import ErroLLM, criar_llm, traduzir_erro
+from app.core.llm import ErroLLM, criar_llm, modelo_agente, traduzir_erro
 
 instrucoes = """Você é um analista de futebol que responde perguntas sobre uma partida.
 Responda sempre em português, de forma curta e clara.
@@ -18,7 +18,7 @@ A disputa de pênaltis não entra nas estatísticas."""
 
 def criar_agente(match_id, eventos=None):
     escolher_partida(match_id, eventos)
-    return create_agent(model=criar_llm(temperatura=0), tools=ferramentas, system_prompt=instrucoes)
+    return create_agent(model=criar_llm(temperatura=0, modelo=modelo_agente), tools=ferramentas, system_prompt=instrucoes)
 
 
 def texto_da_resposta(mensagem):

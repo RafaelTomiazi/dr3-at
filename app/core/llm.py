@@ -5,7 +5,9 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
-modelo = "gemini-3.5-flash"
+# os modelos podem ser trocados no .env; se nao tiver nada la, uso esses
+modelo_texto = os.getenv("MODELO_GEMINI", "gemini-3.5-flash")
+modelo_agente = os.getenv("MODELO_AGENTE", "gemini-3.5-flash-lite")
 
 
 class ErroLLM(Exception):
@@ -13,10 +15,12 @@ class ErroLLM(Exception):
     pass
 
 
-def criar_llm(temperatura=0.2):
+def criar_llm(temperatura=0.2, modelo=None):
     chave = os.getenv("GOOGLE_API_KEY")
     if not chave:
         raise ErroLLM("Não encontrei a GOOGLE_API_KEY. Coloque a chave no arquivo .env (veja o .env.example).")
+    if modelo is None:
+        modelo = modelo_texto
     return ChatGoogleGenerativeAI(model=modelo, google_api_key=chave, temperature=temperatura,
                                   timeout=60, max_retries=1)
 
