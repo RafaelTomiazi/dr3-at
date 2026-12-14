@@ -90,7 +90,8 @@ def consultar_eventos(tipo: str, jogador: str = "", tempo: str = "jogo todo") ->
 @tool
 def ranking_estatistica(estatistica: str, tempo: str = "jogo todo") -> str:
     """Mostra os 5 jogadores com mais de uma estatística na partida.
-    estatistica: passes, passes_certos, finalizacoes, gols, desarmes ou dribles.
+    estatistica: passes, passes_certos, finalizacoes, gols, desarmes ou dribles
+    (em dribles conto só os que deram certo).
     tempo: primeiro tempo, segundo tempo, prorrogacao ou jogo todo."""
     eventos = filtrar_tempo(tempo)
     if eventos is None:
