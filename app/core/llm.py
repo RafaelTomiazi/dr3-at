@@ -22,7 +22,7 @@ def criar_llm(temperatura=0.2, modelo=None):
     if modelo is None:
         modelo = modelo_texto
     return ChatGoogleGenerativeAI(model=modelo, google_api_key=chave, temperature=temperatura,
-                                  timeout=60, max_retries=1)
+                                  timeout=120, max_retries=2)
 
 
 def traduzir_erro(erro):
@@ -32,6 +32,8 @@ def traduzir_erro(erro):
         return "A cota diária gratuita do Gemini acabou (20 pedidos por dia). Só volta amanhã ou com outra chave."
     if "429" in texto or "resource_exhausted" in texto or "quota" in texto:
         return "A cota gratuita do Gemini acabou por enquanto. Espere um pouco e tente de novo."
+    if "503" in texto or "unavailable" in texto or "high demand" in texto:
+        return "O Gemini está sobrecarregado agora (erro 503 do Google). Tente de novo em alguns minutos."
     if "timeout" in texto or "timed out" in texto or "deadline" in texto:
         return "O Gemini demorou demais para responder. Tente de novo."
     if "api key" in texto or "api_key" in texto or "403" in texto or "401" in texto:
