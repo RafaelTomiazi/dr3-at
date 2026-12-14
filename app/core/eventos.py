@@ -1,3 +1,5 @@
+import pandas as pd
+
 from app.core.dados import carregar_partida
 
 
@@ -92,3 +94,61 @@ def eventos_principais(match_id, eventos=None):
         "substituicoes": lista_substituicoes(eventos),
         "penaltis": disputa_penaltis(eventos),
     }
+
+
+# usado na aba Eventos do Streamlit
+tipos_tabela = {
+    "Gols": "gol",
+    "Finalizações": "Shot",
+    "Cartões": "cartao",
+    "Substituições": "Substitution",
+    "Faltas": "Foul Committed",
+    "Dribles": "Dribble",
+}
+nomes_tempos = {1: "1º tempo", 2: "2º tempo", 3: "Prorrogação (1º)", 4: "Prorrogação (2º)", 5: "Pênaltis"}
+
+
+def tabela_eventos(eventos, tipos, times=None, tempos=None):
+    """Monta uma tabela simples com os eventos filtrados por tipo, time e tempo (período)."""
+    partes = []
+    for tipo in tipos:
+        codigo = tipos_tabela[tipo]
+        if codigo == "gol":
+            df = eventos[(eventos["shot_outcome"] == "Goal") & (eventos["period"] < 5)]
+        elif codigo == "cartao":
+            df = eventos[eventos["foul_committed_card"].notna() | eventos["bad_behaviour_card"].notna()]
+        else:
+            df = eventos[eventos["type"] == codigo]
+        df = df.copy()
+        df["tipo"] = tipo
+        partes.append(df)
+    if not partes:
+        return None
+
+    df = pd.concat(partes)
+    if times:
+        df = df[df["team"].isin(times)]
+    if tempos:
+        df = df[df["period"].isin(tempos)]
+    df = df.sort_values(["period", "minute", "second"])
+
+    tabela = df[["tipo", "team", "player"]].copy()
+    tabela.insert(0, "minuto", [minuto_texto(m, p) for m, p in zip(df["minute"], df["period"])])
+    tabela.insert(1, "tempo", df["period"].map(nomes_tempos))
+    tabela["detalhe"] = [detalhe_evento(ev) for _, ev in df.iterrows()]
+    tabela.columns = ["Minuto", "Tempo", "Tipo", "Time", "Jogador", "Detalhe"]
+    return tabela.reset_index(drop=True)
+
+
+def detalhe_evento(ev):
+    if ev["type"] == "Shot":
+        return ev["shot_outcome"]
+    if ev["type"] == "Substitution":
+        return "entrou " + str(ev["substitution_replacement"])
+    if isinstance(ev.get("foul_committed_card"), str):
+        return ev["foul_committed_card"]
+    if isinstance(ev.get("bad_behaviour_card"), str):
+        return ev["bad_behaviour_card"]
+    if ev["type"] == "Dribble":
+        return ev["dribble_outcome"] if isinstance(ev["dribble_outcome"], str) else "Incompleto"
+    return ""
