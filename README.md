@@ -207,11 +207,11 @@ uma pergunta que precisa de duas ferramentas) estão em `docs/exemplos_agente.md
 
 ## Telas
 
-Aba Resumo (o placar e os gols aparecem sempre; o texto depende do Gemini, e no dia do print a cota grátis tinha acabado, então aparece a mensagem de erro tratada):
+Aba Resumo, com o placar, os gols e o resumo gerado pelo Gemini:
 
 ![Resumo](docs/prints/01_resumo.png)
 
-Aba Narração:
+Aba Narração (no dia do print o Google respondeu que o Gemini estava sobrecarregado e depois a cota grátis do dia acabou, então aparece a mensagem de erro tratada; os textos das narrações estão em docs/exemplos_api.md):
 
 ![Narração](docs/prints/02_narracao.png)
 
