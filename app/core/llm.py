@@ -24,6 +24,8 @@ def criar_llm(temperatura=0.2):
 def traduzir_erro(erro):
     # o google devolve erros diferentes dependendo da versao, entao olho o texto
     texto = str(erro).lower()
+    if "per day" in texto and ("429" in texto or "quota" in texto):
+        return "A cota diária gratuita do Gemini acabou (20 pedidos por dia). Só volta amanhã ou com outra chave."
     if "429" in texto or "resource_exhausted" in texto or "quota" in texto:
         return "A cota gratuita do Gemini acabou por enquanto. Espere um pouco e tente de novo."
     if "timeout" in texto or "timed out" in texto or "deadline" in texto:
