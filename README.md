@@ -192,8 +192,10 @@ As ferramentas do agente são:
 - `ranking_estatistica(estatistica, tempo)`: os 5 jogadores com mais passes, finalizações, gols, desarmes ou dribles;
 - `comparar_jogadores(jogador1, jogador2)`: as estatísticas dos dois lado a lado.
 
-O tempo pode ser primeiro tempo, segundo tempo, prorrogação ou jogo todo. As contas são feitas em pandas e o modelo só
-decide qual ferramenta usar e explica o resultado. As 4 perguntas que testei (incluindo uma comparação Messi x Mbappé e
+O tempo pode ser primeiro tempo, segundo tempo, prorrogação ou jogo todo. As ferramentas buscam os dados na API da
+StatsBomb (pela biblioteca statsbombpy) e fazem as contas em pandas, e o modelo só decide qual ferramenta usar e explica
+o resultado. O agente não passa pela minha FastAPI: a FastAPI expõe as mesmas funções do app/core por outra via, e as
+duas versões (API e Streamlit com o agente) são independentes, como o enunciado pede. As 4 perguntas que testei (incluindo uma comparação Messi x Mbappé e
 uma pergunta que precisa de duas ferramentas) estão em `docs/exemplos_agente.md`, e conferi todas com o pandas.
 
 ### Erros da API
