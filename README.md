@@ -205,6 +205,38 @@ uma pergunta que precisa de duas ferramentas) estão em `docs/exemplos_agente.md
 - entrada inválida (match_id negativo, estilo errado): 422, pela validação do Pydantic;
 - problema no Gemini (sem chave, cota estourada, demora ou sobrecarga): 503 com uma mensagem clara.
 
+## Telas
+
+Aba Resumo (o placar e os gols aparecem sempre; o texto depende do Gemini, e no dia do print a cota grátis tinha acabado, então aparece a mensagem de erro tratada):
+
+![Resumo](docs/prints/01_resumo.png)
+
+Aba Narração:
+
+![Narração](docs/prints/02_narracao.png)
+
+Aba Eventos, com os filtros por tipo, time e tempo:
+
+![Eventos](docs/prints/03_eventos.png)
+
+Aba Jogador, com o perfil e os gráficos:
+
+![Jogador](docs/prints/04_jogador.png)
+
+Aba Comparação entre dois jogadores:
+
+![Comparação](docs/prints/05_comparacao.png)
+
+Aba Agente respondendo uma pergunta:
+
+![Agente](docs/prints/06_agente.png)
+
+Documentação da API no /docs e a resposta do /player_profile:
+
+![API docs](docs/prints/07_api_docs.png)
+
+![Perfil pela API](docs/prints/08_api_player_profile.png)
+
 ## Como fiz os prompts
 
 Mando para o modelo só os eventos principais em texto (placar, gols com minuto e assistência, cartões e disputa de
