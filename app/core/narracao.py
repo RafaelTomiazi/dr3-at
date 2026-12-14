@@ -27,6 +27,7 @@ def numeros_dos_times(eventos):
 
 regras = """Regras:
 - Use apenas os fatos enviados. Não invente jogadores, minutos, lances ou placar.
+- Escreva os minutos do jeito que estão na lista, inclusive os acréscimos (ex: 45+7').
 - Escreva em português, em 2 ou 3 parágrafos curtos.
 - Pode usar só o sobrenome ou o nome mais conhecido do jogador."""
 
