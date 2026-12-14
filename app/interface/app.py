@@ -152,10 +152,10 @@ def aba_eventos(eventos):
     # pensei em filtrar direto mas preferi form pra nao recarregar a tabela a cada clique
     with st.form("filtros"):
         c1, c2, c3 = st.columns(3)
-        tipos = c1.multiselect("Tipo de evento", list(tipos_tabela.keys()), default=["Gols", "Cartões"])
-        times = c2.multiselect("Time", eventos["team"].dropna().unique().tolist())
+        tipos = c1.multiselect("Tipo de evento", list(tipos_tabela.keys()), default=["Gols", "Cartões"], placeholder="Escolha")
+        times = c2.multiselect("Time", eventos["team"].dropna().unique().tolist(), placeholder="Todos")
         periodos = sorted(eventos["period"].unique())
-        tempos = c3.multiselect("Tempo", periodos, format_func=lambda p: nomes_tempos.get(p, str(p)))
+        tempos = c3.multiselect("Tempo", periodos, format_func=lambda p: nomes_tempos.get(p, str(p)), placeholder="Todos")
         st.form_submit_button("Aplicar filtros")
 
     if not tipos:
@@ -163,7 +163,8 @@ def aba_eventos(eventos):
         return
     tabela = tabela_eventos(eventos, tipos, times, tempos)
     st.write(f"{len(tabela)} eventos encontrados.")
-    st.dataframe(tabela, hide_index=True)
+    # altura pra caber umas 20 linhas sem precisar rolar
+    st.dataframe(tabela, hide_index=True, height=min(35 * (len(tabela) + 1) + 3, 740))
     st.download_button("Baixar em CSV", tabela.to_csv(index=False).encode("utf-8"),
                        "eventos_filtrados.csv", "text/csv")
 
